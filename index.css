@@ -1,0 +1,432 @@
+/* Reset básico para consistência */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Variáveis para manutenção fácil */
+:root {
+  --bg-color: #111;
+  --card-bg: #1c1c1c;
+  --header-bg: #000;
+  --accent-color: #ff004c;
+  --text-color: #ffffff;
+  --text-muted: #aaaaaa;
+  --hover-scale: 1.02;
+  --border-radius: 10px;
+  --padding: 20px;
+  --font-size-base: 1rem;
+  --modal-overlay: rgba(0, 0, 0, 0.85);
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Header --- */
+header {
+  background: var(--header-bg);
+  padding: 15px var(--padding);
+  border-bottom: 1px solid #333;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+header h1 {
+  font-size: 1.5rem;
+  color: var(--accent-color);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: var(--accent-color);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Busca */
+#search-form {
+  display: flex;
+  background: var(--card-bg);
+  border-radius: 5px;
+  padding: 2px;
+}
+
+#search-input {
+  background: transparent;
+  border: none;
+  padding: 8px 12px;
+  color: white;
+  outline: none;
+}
+
+#search-form button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0 10px;
+}
+
+/* Botão Carrinho */
+.cart-trigger {
+  background: none;
+  border: 1px solid #333;
+  position: relative;
+  padding: 8px 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#cart-count {
+  background: var(--accent-color);
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+/* --- Main Content --- */
+main {
+  flex: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  padding: var(--padding);
+}
+
+.section-title {
+  margin-bottom: 30px;
+  font-size: 2rem;
+  text-align: center;
+}
+
+/* Grid de Produtos */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.product-card {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(255, 0, 76, 0.2);
+}
+
+.product-image img {
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  display: block;
+}
+
+.product-info {
+  padding: 20px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-info h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.description {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 15px;
+  flex-grow: 1;
+}
+
+.price {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--accent-color);
+  margin-bottom: 20px;
+}
+
+.product-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-add {
+  flex: 1;
+}
+
+.btn-wishlist {
+  background: #333;
+  padding: 10px;
+}
+
+/* --- Paginação --- */
+.pagination {
+  margin-top: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+/* --- Modal do Carrinho --- */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: var(--modal-overlay);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+}
+
+.modal-content {
+  background: var(--card-bg);
+  padding: 30px;
+  border-radius: var(--border-radius);
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+}
+
+.close-modal {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  font-size: 2rem;
+  line-height: 1;
+  padding: 0;
+}
+
+.cart-footer {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #333;
+}
+
+/* --- Checkout --- */
+#checkout-section {
+  background: var(--card-bg);
+  padding: 40px;
+  border-radius: var(--border-radius);
+  max-width: 600px;
+  margin: 40px auto;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  background: var(--bg-color);
+  border: 1px solid #333;
+  border-radius: 5px;
+  color: white;
+}
+
+/* --- Botões Gerais --- */
+button {
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: filter 0.3s;
+}
+
+button:hover {
+  filter: brightness(1.2);
+}
+
+button:disabled {
+  background: #444;
+  cursor: not-allowed;
+}
+
+/* --- Footer --- */
+footer {
+  background: var(--header-bg);
+  padding: 30px;
+  text-align: center;
+  border-top: 1px solid #333;
+}
+
+/* --- Responsividade --- */
+@media (max-width: 768px) {
+  .header-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  nav ul {
+    gap: 10px;
+  }
+}
+
+/* --- ESTILOS ESPECÍFICOS DA PÁGINA SOBRE --- */
+
+.about-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 var(--padding);
+    flex: 1;
+}
+
+/* Seção de Título (Hero) */
+.about-hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(to bottom, #000, var(--bg-color));
+    border-radius: var(--border-radius);
+    margin-bottom: 40px;
+}
+
+.about-hero h2 {
+    font-size: 3.5rem;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 15px rgba(255, 0, 76, 0.4);
+}
+
+.tagline {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* Texto Principal */
+.about-content {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+.about-text {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: var(--border-radius);
+    border-left: 4px solid var(--accent-color);
+    line-height: 1.8;
+}
+
+.about-text h3 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    color: var(--text-color);
+}
+
+.about-text p {
+    margin-bottom: 15px;
+    color: #ccc;
+    font-size: 1.1rem;
+}
+
+/* Grade de Valores */
+.about-values {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 60px;
+}
+
+.value-card {
+    background: #151515;
+    padding: 35px;
+    border-radius: var(--border-radius);
+    text-align: center;
+    border: 1px solid #333;
+    transition: all 0.3s ease;
+}
+
+.value-card:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.value-card .icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.value-card h4 {
+    color: var(--accent-color);
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.value-card p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .about-hero h2 {
+        font-size: 2.5rem;
+    }
+    
+    .about-text {
+        padding: 25px;
+    }
+}

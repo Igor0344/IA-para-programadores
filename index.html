@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DevØX Store: Sua loja online para produtos incríveis com carrinho de compras fácil.">
+  <meta name="author" content="Seu Nome">
+  
+  <meta property="og:title" content="DevØX Store">
+  <meta property="og:description" content="Sua loja online para produtos incríveis.">
+  <meta property="og:image" content="url-da-imagem.jpg">
+  <meta property="og:url" content="https://seusite.com">
+  
+  <title>DevØX Store</title>
+  
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="index.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header>
+  <div class="header-container">
+    <h1>DevØX Store</h1>
+    
+    <nav aria-label="Menu principal">
+      <ul>
+        <li><a href="#home">Início</a></li>
+        <li><a href="#products">Produtos</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="#contact">Contato</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <form id="search-form" role="search">
+        <input type="search" id="search-input" placeholder="Buscar produtos..." aria-label="Buscar produtos">
+        <button type="submit" title="Pesquisar">🔍</button>
+      </form>
+
+      <button class="cart-trigger" onclick="openCart()" aria-label="Abrir carrinho">
+        <span role="img" aria-hidden="true">🛒</span>
+        <span id="cart-count">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="products-section" id="products">
+    <h2 class="section-title">Nossos Produtos</h2>
+    
+    <div class="product-grid" id="product-list" role="list">
+      <article class="product-card" data-id="1" role="listitem">
+        <div class="product-image">
+          <img src="produto1.jpg" alt="Descrição detalhada do produto 1" loading="lazy" width="300" height="300">
+        </div>
+        <div class="product-info">
+          <h3>Nome do Produto</h3>
+          <p class="description">Descrição breve do produto para atrair o cliente.</p>
+          <p class="price">R$ 99,99</p>
+          <div class="product-buttons">
+            <button class="btn-add" onclick="addToCart(1)">Adicionar ao Carrinho</button>
+            <button class="btn-wishlist" onclick="addToWishlist(1)" aria-label="Favoritar">❤️</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <nav class="pagination" aria-label="Navegação de páginas">
+      <button id="prev-page" onclick="changePage(-1)">Anterior</button>
+      <span id="page-info" aria-live="polite">Página 1 de 5</span>
+      <button id="next-page" onclick="changePage(1)">Próxima</button>
+    </nav>
+  </section>
+
+  <div id="cart-modal" class="modal" style="display: none;" aria-hidden="true" role="dialog" aria-labelledby="cart-title">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeCart()" aria-label="Fechar carrinho">&times;</button>
+      <h2 id="cart-title">Seu Carrinho</h2>
+      <ul id="cart-items"></ul>
+      <div class="cart-footer">
+        <p>Total: <strong>R$ <span id="total">0,00</span></strong></p>
+        <button class="btn-checkout" onclick="showCheckout()">Finalizar Compra</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="checkout-section" style="display: none;" aria-labelledby="checkout-title">
+    <h2 id="checkout-title">Finalizar Compra</h2>
+    <form id="payment-form" onsubmit="processPayment(event)">
+      <div class="form-group">
+        <label for="name">Nome Completo:</label>
+        <input type="text" id="name" required placeholder="Ex: João Silva">
+      </div>
+
+      <div class="form-group">
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" required placeholder="seu@email.com">
+      </div>
+
+      <button type="submit" class="btn-pay">Confirmar Pagamento</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-content">
+    <p>&copy; 2026 DevØX Store. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+</body>
+</html>
